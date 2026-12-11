@@ -1,0 +1,1160 @@
+/* ==========================================================================
+   E-CLUB PORTAL — EDITORIAL COMMAND-CENTER & FLOATING DOCK UI (RESPONSIVE)
+   Canvas: #eeeef4 | Surface: #ffffff | Accent: #ef4444 | Ink: #000000
+   Strictly scoped under .eclub-portal so the Landing Page is untouched.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+.eclub-portal {
+  --bg-canvas: #eeeef4;
+  --bg-surface: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --accent: #ef4444;
+  --accent-dark: #dc2626;
+  --accent-tint: rgba(239, 68, 68, 0.09);
+  --ink: #000000;
+  --ink-secondary: #52525b;
+  --hairline: rgba(0, 0, 0, 0.08);
+
+  background-color: var(--bg-canvas) !important;
+  color: var(--ink) !important;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 6.5rem;
+}
+
+.eclub-portal *,
+.eclub-portal *::before,
+.eclub-portal *::after {
+  box-sizing: border-box;
+}
+
+/* --- Sticky Frosted Top Command Bar --- */
+.eclub-portal .cmd-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(238, 238, 244, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.85rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.eclub-portal .cmd-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.eclub-portal .cmd-logo-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: #000000;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.04em;
+}
+
+.eclub-portal .cmd-breadcrumb {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eclub-portal .cmd-breadcrumb strong {
+  color: #000000;
+}
+
+.eclub-portal .cmd-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.eclub-portal .cmd-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.eclub-portal .cmd-search {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem 0.45rem 2.15rem;
+  font-size: 0.82rem;
+  width: 240px;
+  color: #000000;
+}
+
+/* --- Main Container --- */
+.eclub-portal .cmd-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 2.25rem 2.5rem;
+}
+
+/* --- Editorial Hero & KPI Ribbon --- */
+.eclub-portal .editorial-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.75rem;
+}
+
+.eclub-portal .editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.eclub-portal .pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+}
+
+.eclub-portal .editorial-title {
+  font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0;
+  color: #000000;
+}
+
+.eclub-portal .metric-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.eclub-portal .metric-cell {
+  padding: 1.25rem 1.4rem;
+  border-right: 1px solid var(--hairline);
+  transition: background-color 0.15s ease;
+}
+
+.eclub-portal .metric-cell:last-child {
+  border-right: none;
+}
+
+.eclub-portal .metric-cell:hover {
+  background-color: #fafafa;
+}
+
+.eclub-portal .metric-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.eclub-portal .metric-value {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #000000;
+}
+
+/* --- Asymmetric Split-Pane Workspace --- */
+.eclub-portal .split-workspace {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.eclub-portal .stream-section {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.eclub-portal .stream-header {
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.eclub-portal .stream-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.eclub-portal .stream-row {
+  padding: 1.05rem 1.4rem;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: background-color 0.15s ease;
+}
+
+.eclub-portal .stream-row:last-child {
+  border-bottom: none;
+}
+
+.eclub-portal .stream-row:hover {
+  background-color: #f9f9fc;
+}
+
+.eclub-portal .inspector-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 1.4rem;
+  position: sticky;
+  top: 5.25rem;
+}
+
+.eclub-portal .dark-pass-banner {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.35rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.eclub-portal .dark-pass-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 130px;
+  height: 130px;
+  border-radius: 99px;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, transparent 70%);
+}
+
+/* --- Floating Bottom Command Dock --- */
+.eclub-portal .floating-dock {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: rgba(12, 12, 15, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  max-width: calc(100vw - 1.5rem);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.eclub-portal .floating-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.eclub-portal .dock-item {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.74);
+  padding: 0.55rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.eclub-portal .dock-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.eclub-portal .dock-item.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.45);
+}
+
+.eclub-portal .dock-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 0.2rem;
+  flex-shrink: 0;
+}
+
+/* --- Buttons, Tags, Inputs & Responsive Tables --- */
+.eclub-portal .btn-cmd-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.eclub-portal .btn-cmd-primary:hover {
+  background-color: var(--accent-dark);
+}
+
+.eclub-portal .btn-cmd-dark {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eclub-portal .btn-cmd-dark:hover {
+  background-color: #222228;
+}
+
+.eclub-portal .btn-cmd-ghost {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eclub-portal .btn-cmd-ghost:hover {
+  background-color: #f6f6fa;
+}
+
+.eclub-portal .tag-red {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--accent-tint);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.eclub-portal .tag-neutral {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background-color: #eeeef4;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.eclub-portal input,
+.eclub-portal select,
+.eclub-portal textarea {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  max-width: 100%;
+}
+
+.eclub-portal input:focus,
+.eclub-portal select:focus,
+.eclub-portal textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+}
+
+/* Smooth horizontal table scrolling on mobile */
+.eclub-portal .table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.eclub-portal table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+}
+
+.eclub-portal th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  background: #fafafa;
+  white-space: nowrap;
+}
+
+.eclub-portal td {
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.84rem;
+}
+
+.eclub-portal tbody tr:hover {
+  background-color: #fafafe;
+}
+
+/* --- Utility Helpers --- */
+.eclub-portal .min-h-screen { min-height: 100vh; }
+.eclub-portal .flex { display: flex; }
+.eclub-portal .flex-col { flex-direction: column; }
+.eclub-portal .flex-1 { flex: 1 1 0%; }
+.eclub-portal .flex-wrap { flex-wrap: wrap; }
+.eclub-portal .items-center { align-items: center; }
+.eclub-portal .justify-between { justify-content: space-between; }
+.eclub-portal .justify-center { justify-content: center; }
+.eclub-portal .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.eclub-portal .grid { display: grid; }
+.eclub-portal .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eclub-portal .gap-2 { gap: 0.5rem; }
+.eclub-portal .gap-3 { gap: 0.75rem; }
+.eclub-portal .gap-4 { gap: 1rem; }
+.eclub-portal .gap-6 { gap: 1.5rem; }
+.eclub-portal .w-full { width: 100%; }
+.eclub-portal .w-44 { width: 11rem; }
+.eclub-portal .h-44 { height: 11rem; }
+.eclub-portal .max-w-sm { max-width: 24rem; }
+.eclub-portal .max-w-md { max-width: 28rem; }
+.eclub-portal .max-w-lg { max-width: 32rem; }
+.eclub-portal .mx-auto { margin-left: auto; margin-right: auto; }
+.eclub-portal .my-5 { margin-top: 1.25rem; margin-bottom: 1.25rem; }
+.eclub-portal .my-10 { margin-top: 2.5rem; margin-bottom: 2.5rem; }
+.eclub-portal .mt-1 { margin-top: 0.25rem; }
+.eclub-portal .mt-2 { margin-top: 0.5rem; }
+.eclub-portal .mt-3 { margin-top: 0.75rem; }
+.eclub-portal .mt-4 { margin-top: 1rem; }
+.eclub-portal .mt-6 { margin-top: 1.5rem; }
+.eclub-portal .mb-2 { margin-bottom: 0.5rem; }
+.eclub-portal .mb-3 { margin-bottom: 0.75rem; }
+.eclub-portal .mb-4 { margin-bottom: 1rem; }
+.eclub-portal .p-4 { padding: 1rem; }
+.eclub-portal .p-6 { padding: 1.5rem; }
+.eclub-portal .p-8 { padding: 2rem; }
+.eclub-portal .space-y-3 > * + * { margin-top: 0.75rem; }
+.eclub-portal .space-y-4 > * + * { margin-top: 1rem; }
+.eclub-portal .space-y-6 > * + * { margin-top: 1.5rem; }
+.eclub-portal .text-xs { font-size: 0.75rem; }
+.eclub-portal .text-sm { font-size: 0.875rem; }
+.eclub-portal .text-lg { font-size: 1.125rem; }
+.eclub-portal .text-xl { font-size: 1.25rem; }
+.eclub-portal .text-2xl { font-size: 1.5rem; }
+.eclub-portal .font-medium { font-weight: 500; }
+.eclub-portal .font-semibold { font-weight: 600; }
+.eclub-portal .font-bold { font-weight: 700; }
+.eclub-portal .font-mono { font-family: 'JetBrains Mono', monospace; }
+.eclub-portal .uppercase { text-transform: uppercase; }
+.eclub-portal .capitalize { text-transform: capitalize; }
+.eclub-portal .text-center { text-align: center; }
+.eclub-portal .rounded-xl { border-radius: 14px; }
+.eclub-portal .rounded-2xl { border-radius: 18px; }
+.eclub-portal .rounded-full { border-radius: 9999px; }
+.eclub-portal .bg-white { background-color: #ffffff; }
+.eclub-portal .bg-slate-900 { background-color: #000000; }
+.eclub-portal .text-white { color: #ffffff; }
+.eclub-portal .text-slate-400 { color: #94a3b8; }
+.eclub-portal .text-slate-500 { color: #64748b; }
+.eclub-portal .text-indigo-400,
+.eclub-portal .text-indigo-600 { color: #ef4444; }
+.eclub-portal .bg-gradient-to-br {
+  background: linear-gradient(145deg, #000000 0%, #260a0a 65%, #ef4444 150%);
+}
+
+/* ==========================================================================
+   TABLET BREAKPOINT (<= 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .eclub-portal .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eclub-portal .metric-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .eclub-portal .metric-cell:nth-child(1),
+  .eclub-portal .metric-cell:nth-child(2) {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .eclub-portal .split-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .eclub-portal .inspector-panel {
+    position: static;
+  }
+
+  .eclub-portal .cmd-topbar,
+  .eclub-portal .cmd-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   MOBILE BREAKPOINT (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .eclub-portal {
+    padding-bottom: 5.75rem;
+  }
+
+  .eclub-portal .cmd-topbar {
+    padding: 0.75rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .eclub-portal .cmd-brand {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .eclub-portal .cmd-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .eclub-portal .cmd-search-wrap {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .eclub-portal .cmd-search {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .eclub-portal input,
+  .eclub-portal select,
+  .eclub-portal textarea {
+    font-size: 16px;
+  }
+
+  .eclub-portal .cmd-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .eclub-portal .editorial-hero {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .eclub-portal .editorial-hero > .flex {
+    width: 100%;
+  }
+
+  .eclub-portal .editorial-hero > .flex > button {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .eclub-portal .metric-cell {
+    padding: 1rem;
+  }
+
+  .eclub-portal .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .eclub-portal .stream-header,
+  .eclub-portal .stream-row {
+    padding: 0.95rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .eclub-portal .stream-row > button,
+  .eclub-portal .stream-row > select {
+    width: 100%;
+  }
+
+  .eclub-portal .dark-pass-banner.flex {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .eclub-portal .floating-dock {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    border-radius: 18px;
+    padding: 0.4rem 0.45rem;
+    justify-content: flex-start;
+  }
+
+  .eclub-portal .dock-item {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.74rem;
+  }
+
+  .eclub-portal .p-6 {
+    padding: 1.1rem;
+  }
+}
+
+
+
+/* ==========================================================================
+   VIRTUAL PVC ID CARD — 3D CLICK-TO-FLIP (FRONT & BACK)
+   ========================================================================== */
+
+.eclub-portal .id-flip-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0 1.5rem;
+}
+
+.eclub-portal .id-flip-scene {
+  width: 100%;
+  max-width: 340px;
+  height: 525px;
+  perspective: 1400px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eclub-portal .id-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.eclub-portal .id-flip-scene.is-flipped .id-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.eclub-portal .id-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+  border-radius: 22px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.eclub-portal .id-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Punch Slot at Top of PVC Card (No Lanyard/Belt) */
+.eclub-portal .id-punch-slot {
+  width: 62px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: #eeeef4;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+  margin: 0 auto 0.65rem;
+  position: relative;
+  z-index: 4;
+}
+
+.eclub-portal .id-circuit-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Diagonal Geometric Stripes (Front) */
+.eclub-portal .id-stripe-left-red {
+  position: absolute;
+  left: -24px;
+  bottom: 135px;
+  width: 90px;
+  height: 22px;
+  background: #ef4444;
+  transform: rotate(-32deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-stripe-left-black {
+  position: absolute;
+  left: -30px;
+  bottom: 112px;
+  width: 115px;
+  height: 22px;
+  background: #0a0a0c;
+  transform: rotate(-32deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-stripe-right-red {
+  position: absolute;
+  right: -28px;
+  bottom: 162px;
+  width: 115px;
+  height: 26px;
+  background: #ef4444;
+  transform: rotate(-32deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-stripe-right-black {
+  position: absolute;
+  right: -20px;
+  bottom: 138px;
+  width: 85px;
+  height: 16px;
+  background: #0a0a0c;
+  transform: rotate(-32deg);
+  z-index: 1;
+}
+
+/* Top Brand Logos */
+.eclub-portal .id-top-logos {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eclub-portal .id-eclub-wordmark {
+  display: flex;
+  align-items: baseline;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.eclub-portal .id-e-red {
+  color: #ef4444;
+  font-style: italic;
+  margin-right: 1px;
+}
+
+.eclub-portal .id-club-black {
+  color: #000000;
+}
+
+.eclub-portal .id-pierc-mark {
+  text-align: right;
+}
+
+.eclub-portal .id-pierc-title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.eclub-portal .id-pierc-sub {
+  font-size: 0.44rem;
+  font-weight: 700;
+  color: #3f3f46;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+/* Oversized Background "E CLUB" Letters */
+.eclub-portal .id-giant-bg-text {
+  position: absolute;
+  top: 84px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 6.4rem;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  transform: scaleY(1.38);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.eclub-portal .giant-e {
+  color: #dc2626;
+}
+
+.eclub-portal .giant-club {
+  color: #09090b;
+}
+
+/* Center Portrait / Avatar Zone */
+.eclub-portal .id-portrait-zone {
+  position: relative;
+  z-index: 2;
+  margin: 0.75rem auto 0;
+  width: 210px;
+  height: 235px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.eclub-portal .id-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 16px 16px 0 0;
+}
+
+.eclub-portal .id-avatar-fallback {
+  width: 168px;
+  height: 195px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(160deg, #18181b 0%, #09090b 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.1rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.eclub-portal .id-portrait-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  background: linear-gradient(to bottom, rgba(246, 246, 248, 0) 0%, #f6f6f8 95%);
+}
+
+/* Front Bottom Identity Block */
+.eclub-portal .id-front-footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding-top: 0.25rem;
+}
+
+.eclub-portal .id-member-name {
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #000000;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.eclub-portal .id-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0.45rem 0;
+}
+
+.eclub-portal .id-role-line {
+  height: 1.5px;
+  flex: 1;
+  max-width: 34px;
+  background-color: #ef4444;
+}
+
+.eclub-portal .id-role-pill {
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.32rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 225px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eclub-portal .id-dept-line {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: 0.02em;
+  margin-top: 0.35rem;
+}
+
+.eclub-portal .id-social-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #18181b;
+  margin-top: 0.45rem;
+}
+
+/* ================= BACK OF CARD STYLES ================= */
+.eclub-portal .id-back-top-red {
+  position: absolute;
+  top: -18px;
+  left: -24px;
+  width: 135px;
+  height: 36px;
+  background: #dc2626;
+  transform: rotate(-34deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-back-top-black {
+  position: absolute;
+  top: 14px;
+  left: -28px;
+  width: 135px;
+  height: 14px;
+  background: #09090b;
+  transform: rotate(-34deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-back-bot-red {
+  position: absolute;
+  bottom: -16px;
+  right: -24px;
+  width: 140px;
+  height: 36px;
+  background: #dc2626;
+  transform: rotate(-34deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-back-bot-black {
+  position: absolute;
+  bottom: 18px;
+  right: -24px;
+  width: 125px;
+  height: 13px;
+  background: #09090b;
+  transform: rotate(-34deg);
+  z-index: 1;
+}
+
+.eclub-portal .id-back-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-top: 0.35rem;
+}
+
+.eclub-portal .id-motto {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #18181b;
+  margin-top: 0.45rem;
+}
+
+.eclub-portal .id-red-divider {
+  width: 78%;
+  height: 1.5px;
+  background-color: #ef4444;
+  margin: 0.65rem auto 0;
+}
+
+/* QR Code with 4 Red Corner Brackets */
+.eclub-portal .id-qr-frame {
+  position: relative;
+  z-index: 3;
+  width: 178px;
+  height: 178px;
+  margin: 0.5rem auto 0;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eclub-portal .id-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.eclub-portal .qr-bracket {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #dc2626;
+  border-style: solid;
+}
+
+.eclub-portal .qr-bracket.tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+.eclub-portal .qr-bracket.tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+.eclub-portal .qr-bracket.bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
+.eclub-portal .qr-bracket.br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
+
+.eclub-portal .id-card-serial {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #52525b;
+  margin-top: 0.35rem;
+}
+
+.eclub-portal .id-back-footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+.eclub-portal .id-follow-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #18181b;
+}
+
+.eclub-portal .id-insta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.eclub-portal .id-insta-gradient-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eclub-portal .id-tagline {
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.25;
+  margin: 0.65rem 0 0;
+}
+
+/* Mobile Compact Sizing */
+@media (max-width: 400px) {
+  .eclub-portal .id-flip-scene {
+    max-width: 310px;
+    height: 495px;
+  }
+
+  .eclub-portal .id-giant-bg-text {
+    font-size: 5.6rem;
+  }
+}

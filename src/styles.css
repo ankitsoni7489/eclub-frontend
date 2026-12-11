@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #101010;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --red: #e3131b;
+  --green: #4f8065;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.page-shell { min-height: 100vh; overflow: hidden; }
+.site-header {
+  width: 100%;
+  min-height: 136px;
+  padding: 28px clamp(24px, 4.2vw, 66px);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  background: #fff;
+}
+.brand-university { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+.university-crest {
+  width: 78px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: #a51d37;
+  border: 2px solid #4d477d;
+  clip-path: polygon(50% 0, 92% 18%, 83% 78%, 50% 100%, 17% 78%, 8% 18%);
+  background: linear-gradient(90deg, #fff 0 48%, #f4d84b 48% 53%, #fff 53%);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+.university-name { display: flex; flex-direction: column; line-height: 1.02; }
+.university-name strong { font-size: 21px; letter-spacing: -.7px; }
+.university-name sup { font-size: 8px; margin-left: 2px; }
+.university-name > span { color: var(--red); font-size: 19px; }
+.brand-eclub { display: flex; align-items: center; gap: 0; white-space: nowrap; }
+.brand-eclub strong { font-size: 39px; font-weight: 800; letter-spacing: -2px; }
+.eclub-mark { color: var(--red); font-size: 45px; line-height: 1; font-weight: 800; font-style: italic; position: relative; }
+.eclub-mark span { position: absolute; font-size: 15px; top: 0; right: -1px; transform: rotate(-18deg); }
+.main-nav { flex: 1; display: flex; align-items: center; justify-content: space-evenly; gap: 18px; margin-left: 24px; }
+.main-nav a { font-size: 27px; font-weight: 400; transition: color .2s ease; }
+.main-nav a:hover { color: var(--red); }
+.login-button, .join-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red);
+  color: white;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform .2s ease, background .2s ease;
+}
+.login-button { min-width: 159px; height: 51px; font-size: 25px; }
+.login-button:hover, .join-button:hover { background: #c90e16; transform: translateY(-2px); }
+.menu-toggle { display: none; }
+
+.hero { display: flex; flex-direction: column; align-items: center; padding: 25px 0 0; }
+.hero-copy {
+  width: min(670px, calc(100% - 40px));
+  min-height: 239px;
+  padding: 6px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #faf9f5;
+}
+.hero-copy h1 { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: .99; }
+.hero-copy h1 span { color: #071923; font-size: clamp(37px, 4.7vw, 69px); font-weight: 800; letter-spacing: -3.2px; white-space: nowrap; }
+.hero-copy h1 em { color: var(--green); font-size: clamp(38px, 4.8vw, 70px); font-weight: 800; letter-spacing: -3px; }
+.hero-copy p { margin: 23px 0 0; color: #5c5c5c; font-size: clamp(14px, 1.45vw, 21px); line-height: 1.35; font-weight: 400; }
+.join-button { width: 188px; height: 51px; margin-top: 62px; font-size: 27px; }
+.community-tiles {
+  width: min(1344px, calc(100% - 80px));
+  margin: 62px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.4%;
+}
+.tile { width: 17.2%; height: 310px; border-radius: 27px; background: #d9d9d9; }
+.tile-one, .tile-five { height: 310px; transform: translateY(53px); }
+.tile-two, .tile-four { height: 310px; transform: translateY(-7px); }
+.tile-three { height: 310px; transform: translateY(-54px); }
+
+@media (max-width: 1100px) {
+  .site-header { gap: 22px; }
+  .university-crest { width: 58px; height: 46px; }
+  .university-name strong { font-size: 18px; }
+  .university-name > span { font-size: 16px; }
+  .brand-eclub strong { font-size: 32px; }
+  .eclub-mark { font-size: 38px; }
+  .main-nav { margin-left: 0; }
+  .main-nav a { font-size: 21px; }
+  .login-button { min-width: 120px; height: 47px; font-size: 21px; }
+  .community-tiles { width: calc(100% - 48px); gap: 2.5%; }
+  .tile { height: 260px; }
+  .tile-one, .tile-five { height: 260px; transform: translateY(38px); }
+  .tile-three { height: 260px; transform: translateY(-38px); }
+}
+@media (max-width: 760px) {
+  .site-header { min-height: 88px; padding: 15px 20px; justify-content: space-between; gap: 12px; }
+  .university-crest { width: 42px; height: 38px; font-size: 13px; }
+  .brand-university { gap: 5px; }
+  .university-name strong { font-size: 14px; }
+  .university-name > span { font-size: 13px; }
+  .brand-eclub strong { font-size: 27px; letter-spacing: -1.5px; }
+  .eclub-mark { font-size: 32px; }
+  .menu-toggle { border: 0; background: transparent; display: flex; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+  .menu-toggle span { width: 23px; height: 2px; background: #171717; border-radius: 2px; }
+  .main-nav { display: none; position: absolute; z-index: 5; top: 78px; left: 16px; right: 16px; margin: 0; padding: 18px; background: #fff; box-shadow: 0 12px 30px #00000014; border-radius: 14px; flex-direction: column; align-items: stretch; }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { font-size: 17px; padding: 8px; }
+  .login-button { min-width: 75px; height: 38px; font-size: 16px; }
+  .hero { padding-top: 35px; }
+  .hero-copy { min-height: 190px; padding: 18px 10px; }
+  .hero-copy h1 span, .hero-copy h1 em { letter-spacing: -1.7px; white-space: normal; }
+  .hero-copy p { margin-top: 15px; }
+  .desktop-break { display: none; }
+  .join-button { margin-top: 34px; width: 150px; height: 45px; font-size: 21px; }
+  .community-tiles { width: calc(100% - 36px); margin-top: 50px; gap: 10px; }
+  .tile { width: 20%; height: 150px; border-radius: 16px; }
+  .tile-one, .tile-five { height: 135px; transform: translateY(22px); }
+  .tile-two, .tile-four { height: 155px; transform: translateY(-4px); }
+  .tile-three { height: 175px; transform: translateY(-23px); }
+}
+@media (max-width: 420px) {
+  .site-header { padding-inline: 12px; }
+  .brand-eclub strong { font-size: 23px; }
+  .eclub-mark { font-size: 28px; }
+  .university-crest { width: 34px; }
+  .university-name strong { font-size: 12px; }
+  .university-name > span { font-size: 11px; }
+  .login-button { min-width: 64px; font-size: 14px; }
+  .community-tiles { gap: 7px; width: calc(100% - 24px); }
+  .tile { border-radius: 12px; }
+}

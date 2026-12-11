@@ -1,0 +1,136 @@
+.inspiration-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: #0b0b0b;
+  padding: clamp(56px, 8vw, 108px) 0 0;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.inspiration-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.inspiration-header {
+  padding: 0 clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.inspiration-kicker {
+  display: inline-block;
+  font-family: "Oswald", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(11, 11, 11, 0.78);
+}
+
+/* 2-Column Layout: Left Text Block | Right Flush Portrait */
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding-left: clamp(24px, 5vw, 72px);
+}
+
+.inspiration-content {
+  padding: clamp(16px, 3vw, 40px) 0 clamp(48px, 7vw, 96px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inspiration-section.is-inview .inspiration-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.inspiration-name {
+  margin: 0 0 10px;
+  font-family: "Oswald", "Anton", "Inter", sans-serif;
+  font-size: clamp(44px, 5.4vw, 78px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ef4444;
+}
+
+.inspiration-role {
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  font-family: "Oswald", "Inter", sans-serif;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(11, 11, 11, 0.75);
+}
+
+.inspiration-quote {
+  margin: 0;
+  max-width: 560px;
+  font-family: "Georgia", "Merriweather", "Times New Roman", serif;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 400;
+  line-height: 1.68;
+  color: #0b0b0b;
+}
+
+/* Flush-Right Portrait Column */
+.inspiration-media {
+  width: 100%;
+  height: clamp(380px, 48vw, 600px);
+  align-self: end;
+  overflow: hidden;
+  background: #f8f8f8;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease 0.12s,
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.inspiration-section.is-inview .inspiration-media {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.inspiration-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  user-select: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inspiration-media:hover .inspiration-portrait {
+  transform: scale(1.03);
+}
+
+/* =========================================================
+   TABLET & MOBILE RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 900px) {
+  .inspiration-section {
+    padding-bottom: clamp(48px, 8vw, 72px);
+  }
+
+  .inspiration-grid {
+    grid-template-columns: 1fr;
+    padding-right: clamp(24px, 5vw, 72px);
+    gap: 32px;
+  }
+
+  .inspiration-content {
+    padding: 0;
+  }
+
+  .inspiration-media {
+    height: clamp(340px, 72vw, 480px);
+    border-radius: 12px;
+  }
+}

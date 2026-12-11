@@ -1,0 +1,523 @@
+/* =========================================================
+   HERO SECTION — STUDENT ENTREPRENEURSHIP CLUB
+   ========================================================= */
+.hero {
+  --nav-h: 86px;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --blue: #2563eb;
+  --black: #0b0b0b;
+  --surface: #f8f8f7;
+
+  position: relative;
+  min-height: calc(100svh - var(--nav-h));
+  padding: clamp(28px, 4.5vh, 52px) clamp(20px, 5vw, 64px) clamp(40px, 6vh, 72px);
+  background: #f9f9f8;
+  color: var(--black);
+  font-family: "Inter", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   TOP STATUS PILL
+   ========================================================= */
+.status-pill {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  margin-bottom: clamp(28px, 4.5vh, 46px);
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(11, 11, 11, 0.04);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease,
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.hero.is-loaded .status-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.status-pill:hover {
+  border-color: var(--red);
+  box-shadow: 0 10px 28px rgba(239, 68, 68, 0.12);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+  animation: pulseStatusDot 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseStatusDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+.status-divider {
+  width: 1px;
+  height: 13px;
+  background: #e2e2e0;
+}
+
+.status-action {
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* =========================================================
+   HERO STAGE & CONDENSED DISPLAY HEADLINE
+   ========================================================= */
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  width: 100%;
+  padding: 12px 24px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: "Oswald", "Anton", "Impact", "Inter", sans-serif;
+  font-size: clamp(54px, 8.8vw, 134px);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  user-select: none;
+}
+
+.hero-title .title-red {
+  color: var(--red);
+}
+
+.hero-title .line-one,
+.hero-title .line-two {
+  display: block;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero.is-loaded .hero-title .line-one {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+
+.hero.is-loaded .hero-title .line-two {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.18s;
+}
+
+/* =========================================================
+   DIE-CUT STICKERS (3 STATIONARY, 1 ROCKET MOVING)
+   ========================================================= */
+.sticker {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease 0.28s;
+}
+
+.hero.is-loaded .sticker {
+  opacity: 1;
+}
+
+/* Sticker 1: Top-Left Red Pill ("Campus hub") — COMPLETELY STATIONARY */
+.sticker-top-left {
+  top: -18px;
+  left: clamp(6px, 4vw, 56px);
+  transform: rotate(-13deg);
+}
+
+.sticker-top-left .sticker-inner {
+  padding: 11px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  color: #ffffff;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: 4px solid #ffffff;
+  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.25),
+              0 4px 10px rgba(11, 11, 11, 0.08);
+  white-space: nowrap;
+}
+
+/* Sticker 2: Top-Right Die-Cut Rocket — ONLY THIS STICKER HAS MOTION */
+.sticker-top-right {
+  top: -28px;
+  right: clamp(16px, 6.5vw, 92px);
+  transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * -14px), 0) rotate(12deg);
+  transition: opacity 0.65s ease 0.32s,
+              transform 0.16s ease-out;
+  will-change: transform;
+}
+
+.sticker-top-right .sticker-inner {
+  width: clamp(62px, 6vw, 82px);
+  height: clamp(62px, 6vw, 82px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rocketFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes rocketFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+
+.rocket-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 18px rgba(11, 11, 11, 0.16));
+}
+
+.rocket-flame-group {
+  transform-origin: 32px 42px;
+  animation: rocketFlameFlicker 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes rocketFlameFlicker {
+  0% {
+    transform: scaleY(0.88) scaleX(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(1.16) scaleX(1.05);
+    opacity: 1;
+  }
+}
+
+/* Sticker 3: Bottom-Left Royal Blue Starburst ("500+ BUILDERS") — STATIONARY */
+.sticker-bottom-left {
+  bottom: -24px;
+  left: clamp(8px, 4.5vw, 64px);
+  transform: rotate(-8deg);
+}
+
+.starburst-inner {
+  position: relative;
+  width: clamp(96px, 9vw, 124px);
+  height: clamp(96px, 9vw, 124px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 14px 24px rgba(37, 99, 235, 0.25));
+}
+
+.starburst-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.starburst-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.starburst-content strong {
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.starburst-content span {
+  margin-top: 3px;
+  font-size: clamp(8.5px, 0.8vw, 10px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+/* Sticker 4: Bottom-Right Dark Gradient Pill ("Student-led") — STATIONARY */
+.sticker-bottom-right {
+  bottom: -18px;
+  right: clamp(6px, 4.5vw, 64px);
+  transform: rotate(10deg);
+}
+
+.sticker-bottom-right .sticker-inner {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #dc2626 0%, #450a0a 55%, #0b0b0b 100%);
+  color: #ffffff;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: 4px solid #ffffff;
+  box-shadow: 0 16px 32px rgba(11, 11, 11, 0.22),
+              0 4px 10px rgba(220, 38, 38, 0.16);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SUBTITLE & DUAL CTA BUTTONS
+   ========================================================= */
+.hero-subtitle {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: clamp(36px, 5.5vh, 54px) auto clamp(28px, 4.5vh, 40px);
+  font-size: clamp(15px, 1.25vw, 17.5px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #525252;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s ease 0.28s,
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.hero.is-loaded .hero-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s ease 0.36s,
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
+}
+
+.hero.is-loaded .hero-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Primary Launch Button */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(239, 68, 68, 0.28);
+  overflow: hidden;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(239, 68, 68, 0.36);
+}
+
+.btn-launch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.launch-rocket-svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.3s ease;
+}
+
+.launch-rocket-flame {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover .launch-rocket-svg {
+  transform: translate(2px, -2px) rotate(12deg);
+}
+
+.btn-primary:hover .launch-rocket-flame {
+  opacity: 1;
+}
+
+/* Circular Launchpad Sequence on Click */
+.btn-launch.is-launching {
+  width: 54px;
+  padding: 0;
+  background: var(--black);
+  box-shadow: 0 14px 30px rgba(11, 11, 11, 0.28);
+}
+
+.btn-launch.is-launching .btn-launch-label {
+  display: none;
+}
+
+.btn-launch.is-launching .launch-rocket-flame {
+  opacity: 1;
+  stroke: var(--red);
+}
+
+.btn-launch.is-launching .launch-rocket-svg {
+  animation: rocketLiftoff 0.95s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes rocketLiftoff {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(4px) scale(0.95);
+  }
+  100% {
+    transform: translateY(-56px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Secondary Outline Button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 1.5px solid #262626;
+  background: #ffffff;
+  color: var(--black);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: border-color 0.25s ease,
+              background-color 0.25s ease,
+              transform 0.25s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--black);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero {
+    --nav-h: 76px;
+  }
+
+  .sticker-top-left {
+    top: -16px;
+    left: 10px;
+  }
+
+  .sticker-top-right {
+    top: -22px;
+    right: 16px;
+  }
+
+  .sticker-bottom-left {
+    bottom: -20px;
+    left: 10px;
+  }
+
+  .sticker-bottom-right {
+    bottom: -16px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-stage {
+    padding: 8px 4px;
+  }
+
+  .sticker-top-left,
+  .sticker-bottom-left,
+  .sticker-bottom-right {
+    display: none;
+  }
+
+  .sticker-top-right {
+    top: -34px;
+    right: 8px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .btn-launch.is-launching {
+    width: 54px;
+  }
+}
