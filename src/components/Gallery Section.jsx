@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "../styles/gallerySection.css";
+import "../styles/GallerySection.css";
 
 // Strike hero photos (replace with your actual eClub event photos)
 import gal1 from "../assets/image3.png";
