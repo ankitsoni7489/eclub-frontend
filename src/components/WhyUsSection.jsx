@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import "../styles/whyUsSection.css";
+import "../styles/WhyUsSection.css";
 
 const pillars = [
   {
